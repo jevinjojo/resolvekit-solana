@@ -25,10 +25,6 @@ Readers can download the verification receipt or share a link that retrieves fre
 
 For an independent receipt check, open **Check a downloaded receipt** and select a completed evidence JSON. The browser extracts its transaction signature, requests fresh evidence and compares the settlement facts. To demonstrate a dispute, change the deadline in a copy by one second and import it. The verifier identifies the changed field even if the computed YES or NO outcome would stay the same. This checks consistency with the referenced publication. Anyone investigating a particular market should also check the market address against their expected address.
 
-## Deploy to Vercel
-
-Import the repository into Vercel using the Vite preset. Use the repository root, build with npm run build, and serve dist. The verifier requires no environment variables.
-
 ## Publish a devnet example
 
 ```powershell
