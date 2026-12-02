@@ -27,6 +27,14 @@ For an independent receipt check, open **Check a downloaded receipt** and select
 
 ## Publish a devnet example
 
+To design your own exact-slot rule, preview a suggested future slot and UTC cutoff:
+
+```powershell
+node scripts/devnet.cjs publish --preview
+```
+
+The preview reads the current finalized devnet slot and prints a command with concrete values. You can edit its slot and cutoff. Omit `--confirm` to preview those edits. Run with `--confirm` to publish those exact terms before the target and cutoff pass. A preview needs network access and installed dependencies only. Successful publication prints a public verification link for the reader. The no-argument publisher below retains its automatic quick-start behavior.
+
 ```powershell
 npm.cmd run wallet
 ```
