@@ -3,7 +3,7 @@
 <body><header><strong>◈ ResolveKit</strong><span>Solana Devnet</span></header>
 <main><h1>Settlement verifier</h1><p>Inspect the published rule, compare the block evidence, and reproduce the outcome.</p>
 <form id="lookup"><label for="signature">Publication transaction</label><div class="row"><input id="signature" placeholder="Paste a devnet signature" required autocomplete="off"><button>Verify record</button></div></form>
-<p><a id="featured">Open the hackathon devnet record</a></p>
+<p><a id="featured">Open featured settlement record</a></p>
 <details id="audit"><summary>Check a downloaded receipt</summary>
 <p>Select a completed receipt to compare its settlement facts with fresh devnet evidence. The file stays in your browser.</p>
 <label for="receipt-file">Evidence JSON</label>
@@ -14,5 +14,5 @@
 <h2 id="question"></h2><dl id="facts"></dl><p id="reason"></p>
 <div class="actions"><button id="edit">Test a one-second edit</button><a id="explorer" hidden target="_blank" rel="noopener">View publication ↗</a><a id="blocklink" hidden target="_blank" rel="noopener">View block ↗</a></div></article>
 <section id="receipt" hidden><h2>Verification receipt</h2><p>Share this publication so another reader can independently fetch its rule and block evidence.</p><div class="actions"><button id="copy">Copy verification link</button><button id="download">Download evidence JSON</button></div></section>
-<footer><button id="example">Open example record</button><a href="https://github.com/jevinjojo/resolvekit-solana">Source on GitHub</a></footer>
+<footer><button id="example">Open example record</button></footer>
 </main><script type="module" src="/src/app.js"></script></body></html>

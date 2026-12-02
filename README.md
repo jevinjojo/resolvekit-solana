@@ -13,21 +13,21 @@ npm.cmd run build
 npm.cmd run dev
 ```
 
-Open the local address printed by Vite. The verifier fetches the hackathon publication directly from devnet. **Open example record** switches to a labeled simulated boundary case. **Test a one-second edit** compares a candidate deadline with the published rule.
+Open the local address printed by Vite. The verifier fetches the featured publication directly from devnet. **Open example record** switches to a labeled simulated boundary case. **Test a one-second edit** compares a candidate deadline with the published rule.
 
-## Hackathon demo
+## Published settlement record
 
 The creator published the rule at slot 528,613,628. Target slot 528,613,923 had a finalized block timestamp of 09:05:21 UTC on December 2, 2026, exactly 53 seconds before the committed cutoff. The recorded outcome was YES. [Publication](https://explorer.solana.com/tx/3kg4XVSsks2g2EpBdmLtAapAvVGbr938HzNcbxgrDnYQPh8spKRwdQ6N4Vd4xJqXPdMrYyBcWtdXRgaepEUfvrDg?cluster=devnet) · [Target block](https://explorer.solana.com/block/528613923?cluster=devnet)
 
-For a one-minute walkthrough, open the app, compare both UTC timestamps, inspect the publication in Explorer, test the one-second edit, restore the rule and download the JSON receipt. A shared verification link re-fetches the evidence. Availability of historical devnet records depends on the RPC provider.
+Readers can download the verification receipt or share a link that retrieves fresh evidence from devnet. Historical availability depends on the RPC provider.
 
 ## Recheck a receipt
 
 For an independent receipt check, open **Check a downloaded receipt** and select a completed evidence JSON. The browser extracts its transaction signature, requests fresh evidence and compares the settlement facts. To demonstrate a dispute, change the deadline in a copy by one second and import it. The verifier identifies the changed field even if the computed YES or NO outcome would stay the same. This checks consistency with the referenced publication. Anyone investigating a particular market should also check the market address against their expected address.
 
-## Publish the verifier on GitHub Pages
+## Deploy to Vercel
 
-Commit the generated package-lock.json with the source. In repository Settings → Pages, select **GitHub Actions**. Under Actions → **Verify and deploy demo**, click **Run workflow** on main. The workflow installs locked dependencies, tests the rules, builds the static site and reports the live URL. No wallet file or signing key is needed for hosting.
+Import the repository into Vercel using the Vite preset. Use the repository root, build with npm run build, and serve dist. The verifier requires no environment variables.
 
 ## Publish a devnet example
 
