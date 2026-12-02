@@ -1,6 +1,6 @@
 import {evaluate} from './rule.js';
 import {loadEvidence} from './evidence.js';
-import {compareReceipt, readReceipt} from './receipt.js';
+import {receiptDifferences, readReceipt} from './receipt.js';
 const el = id => document.getElementById(id);
 const featured = '3kg4XVSsks2g2EpBdmLtAapAvVGbr938HzNcbxgrDnYQPh8spKRwdQ6N4Vd4xJqXPdMrYyBcWtdXRgaepEUfvrDg';
 el('featured').href = '?tx=' + featured;
@@ -11,7 +11,7 @@ let record = example, edited = false, request = 0;
 function draw() {
   const {rule,publicationSlot,block,note,signature} = record;
   const deadline = rule.deadline + Number(edited);
-  const outcome = edited ? 'Rule changed' : note === 'Awaiting target slot' ? 'Pending' : evaluate(rule,publicationSlot,block);
+  const outcome = note === 'Awaiting target slot' ? 'Pending' : evaluate(rule,publicationSlot,block);
   el('source').textContent = signature ? 'Finalized devnet publication' : 'Example record · simulated evidence';
   el('result').textContent = outcome;
   el('receipt').hidden = !signature || edited;
@@ -23,7 +23,7 @@ function draw() {
     const term = document.createElement('dt'), detail = document.createElement('dd');
     term.textContent = label; detail.textContent = value; return [term,detail];
   }));
-  el('reason').textContent = edited ? 'The candidate deadline differs from the published rule. Restore it to verify the original outcome.' :
+  el('reason').textContent = edited ? 'Rule changed. The candidate deadline differs by one second. The market outcome above uses the published cutoff.' :
     note || ({YES:'The finalized block timestamp falls on or before the cutoff.',NO:'The finalized block timestamp falls after the cutoff.',
     'Needs review':'A finalized timestamp is required. A missing block cannot establish the outcome.',
     'Late commitment':'Publication came at or after the target slot.'})[outcome];
@@ -32,8 +32,31 @@ function draw() {
   el('explorer').href = 'https://explorer.solana.com/tx/' + signature + '?cluster=devnet';
   el('blocklink').href = 'https://explorer.solana.com/block/' + rule.slot + '?cluster=devnet';
 }
+function displayReceiptCheck(saved, live) {
+  const differences = receiptDifferences(saved,live);
+  const rows = differences.map(({field,uploaded,published}) => {
+    const row = document.createElement('tr');
+    const heading = document.createElement('th');
+    heading.scope = 'row';
+    heading.textContent = field;
+    row.append(heading);
+    for (const value of [uploaded,published]) {
+      const cell = document.createElement('td');
+      const timestamp = field === 'deadline' || field === 'blockTime';
+      cell.textContent = timestamp && Number.isSafeInteger(value) && Math.abs(value) <= 8640000000000
+        ? utc(value) : JSON.stringify(value) ?? 'Missing';
+      row.append(cell);
+    }
+    return row;
+  });
+  el('change-rows').replaceChildren(...rows);
+  el('changes').hidden = !rows.length;
+  el('check-status').textContent = rows.length ? 'Receipt mismatch. The following fields differ.' : 'Receipt verified. All settlement facts match devnet.';
+  el('comparison').hidden = false;
+}
 async function verify(signature, savedReceipt = null) {
   const id = ++request;
+  el('comparison').hidden = true;
   el('receipt').hidden = true;
   el('signature').value = signature;
   document.querySelector('article').hidden = true;
@@ -44,18 +67,15 @@ async function verify(signature, savedReceipt = null) {
     record = loaded; edited = false;
     history.replaceState(null,'','?tx=' + signature);
     draw(); document.querySelector('article').hidden = false;
-    if (savedReceipt) {
-      const differences = compareReceipt(savedReceipt,loaded);
-      el('message').textContent = differences.length
-        ? 'Receipt mismatch: ' + differences.join(', ') + '. The record below shows fresh devnet evidence.'
-        : 'Receipt verified. Its rule, publication slot, block evidence and verdict match devnet.';
-    } else el('message').textContent = '';
+    el('message').textContent = '';
+    if (savedReceipt) displayReceiptCheck(savedReceipt,loaded);
   } catch (e) {if (id === request) el('message').textContent = e.message;}
 }
 el('lookup').onsubmit = event => {event.preventDefault(); verify(el('signature').value.trim());};
 el('receipt-file').onchange = async event => {
   const file = event.target.files[0];
   if (!file) return;
+  el('comparison').hidden = true;
   const id = ++request;
   event.target.value = '';
   document.querySelector('article').hidden = true;
@@ -71,7 +91,7 @@ el('receipt-file').onchange = async event => {
   }
 };
 el('edit').onclick = () => {edited = !edited; draw();};
-el('example').onclick = () => {request++; record = example; edited = false; el('message').textContent = '';
+el('example').onclick = () => {request++; record = example; edited = false; el('comparison').hidden = true; el('message').textContent = '';
   el('signature').value = ''; history.replaceState(null,'',location.pathname); document.querySelector('article').hidden = false; draw();};
 el('copy').onclick = async () => {
   try {

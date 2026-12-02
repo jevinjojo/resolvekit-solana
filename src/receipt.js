@@ -11,13 +11,13 @@ export function readReceipt(value) {
 }
 
 // Compare settlement facts only. Retrieval times and display links can differ.
-export function compareReceipt(saved, live) {
+export function receiptDifferences(saved, live) {
   readReceipt(saved);
   if (!Number.isSafeInteger(live.block?.blockTime))
     throw new Error('Fresh block evidence unavailable. The saved receipt could not be checked.');
   const differences = [];
   function compare(label, a, b) {
-    if (a !== b) differences.push(label);
+    if (a !== b) differences.push({field:label, uploaded:a, published:b});
   }
   compare('publication signature',saved.signature,live.signature);
   compare('market address',saved.rule.market,live.rule.market);
@@ -28,4 +28,8 @@ export function compareReceipt(saved, live) {
     compare(key,saved.block?.[key],live.block[key]);
   compare('verdict',saved.verdict,evaluate(live.rule,live.publicationSlot,live.block));
   return differences;
+}
+
+export function compareReceipt(saved, live) {
+  return receiptDifferences(saved,live).map(item => item.field);
 }
