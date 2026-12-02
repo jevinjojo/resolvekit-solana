@@ -1,0 +1,23 @@
+{
+  "format": "resolvekit-evidence-v1",
+  "cluster": "devnet",
+  "rule": {
+    "market": "4UmXhEE7YUfLzmwhaozK5ypGoo1JMdpRsqVci4SGBLSX",
+    "slot": 528613923,
+    "deadline": 1796202375
+  },
+  "publicationSlot": 528613628,
+  "block": {
+    "blockHeight": 515680466,
+    "blockTime": 1796202321,
+    "blockhash": "22J1j52G5oMH141TcL28RaCuRANpMhDAkTAd4ELdbHGm",
+    "parentSlot": 528613922,
+    "previousBlockhash": "Af996Fnv9tU3AfL57hsCvBWT4gusDZE2N3pDQ1UH7P7H"
+  },
+  "note": "",
+  "signature": "3kg4XVSsks2g2EpBdmLtAapAvVGbr938HzNcbxgrDnYQPh8spKRwdQ6N4Vd4xJqXPdMrYyBcWtdXRgaepEUfvrDg",
+  "retrievedAt": "2026-12-02T09:08:29.766Z",
+  "verdict": "YES",
+  "publicationUrl": "https://explorer.solana.com/tx/3kg4XVSsks2g2EpBdmLtAapAvVGbr938HzNcbxgrDnYQPh8spKRwdQ6N4Vd4xJqXPdMrYyBcWtdXRgaepEUfvrDg?cluster=devnet",
+  "blockUrl": "https://explorer.solana.com/block/528613923?cluster=devnet"
+}
