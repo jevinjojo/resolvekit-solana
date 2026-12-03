@@ -14,6 +14,7 @@ function draw() {
   const outcome = note === 'Awaiting target slot' ? 'Pending' : evaluate(rule,publicationSlot,block);
   el('source').textContent = signature ? 'Finalized devnet publication' : 'Example record · simulated evidence';
   el('result').textContent = outcome;
+  el('result').dataset.outcome = outcome;
   el('receipt').hidden = !signature || edited;
   el('question').textContent = 'Did slot ' + rule.slot.toLocaleString() + ' land by the cutoff?';
   const facts = [['Published at slot',publicationSlot.toLocaleString()],['Committed cutoff',utc(rule.deadline)],
