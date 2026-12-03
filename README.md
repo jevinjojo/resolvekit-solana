@@ -1,4 +1,4 @@
-# ResolveKit
+<h1><img src="assets/resolvekit-logo.png" alt="ResolveKit" width="380"></h1>
 
 ResolveKit lets a reader reproduce a binary settlement decision from a rule published on Solana Devnet. A creator initializes a PREDICT binary market and records its exact-slot rule in a Solana Memo in the same transaction. The verifier reads the finalized publication and the target block. Anyone with the publication link can inspect the result without a wallet.
 
